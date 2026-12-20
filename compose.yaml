@@ -1,0 +1,10 @@
+services:
+  logseq:
+    image: ghcr.io/logseq/logseq-webapp:latest
+    container_name: logseq
+    ports:
+      - '16387:80'
+    stop_signal: SIGQUIT
+    security_opt:
+      - label=disable
+    restart: unless-stopped # Recommended to keep the service running after reboots
